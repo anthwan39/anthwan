@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f5fb">
+  <meta name="theme-color" content="#e8f4fc">
   <title>わんちゃん写真集</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #292536;
-      --muted: #777184;
-      --accent: #8064ad;
-      --accent-soft: #f0eafb;
-      --line: #e9e4f0;
+      --ink: #1e3a5f;
+      --muted: #6b8aa0;
+      --accent: #4a9edb;
+      --accent-deep: #2e7eb8;
+      --accent-soft: #e3f2fc;
+      --accent-softer: #f4faff;
+      --line: #d4e6f3;
       --surface: #ffffff;
-      --page: #f7f5fb;
+      --page: #f0f7fc;
     }
 
     * { box-sizing: border-box; }
@@ -22,7 +24,9 @@
     body {
       margin: 0;
       padding: 48px 18px;
-      background: var(--page);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, #d6ecfa 0%, transparent 60%),
+        var(--page);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP",
                    "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
@@ -35,28 +39,36 @@
     }
 
     header {
-      margin-bottom: 26px;
+      margin-bottom: 28px;
       text-align: center;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(1.7rem, 5vw, 2.15rem);
-      letter-spacing: .04em;
+      font-size: clamp(1.75rem, 5vw, 2.2rem);
+      letter-spacing: .05em;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-deep), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .subtitle {
-      margin: 7px 0 0;
+      margin: 8px 0 0;
       color: var(--muted);
       font-size: .92rem;
+      letter-spacing: .02em;
     }
 
     .archive {
       overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: 20px;
       background: var(--surface);
-      box-shadow: 0 10px 30px rgba(46, 34, 68, .06);
+      box-shadow:
+        0 4px 6px rgba(74, 158, 219, .04),
+        0 12px 32px rgba(74, 158, 219, .08);
     }
 
     details { border-bottom: 1px solid var(--line); }
@@ -72,6 +84,11 @@
       list-style: none;
       font-weight: 650;
       user-select: none;
+      transition: background .15s ease;
+    }
+
+    summary:hover {
+      background: var(--accent-softer);
     }
 
     summary::-webkit-details-marker { display: none; }
@@ -84,7 +101,7 @@
       border-right: 2px solid var(--muted);
       border-bottom: 2px solid var(--muted);
       transform: rotate(45deg) translateY(-2px);
-      transition: transform .18s ease;
+      transition: transform .2s ease;
     }
 
     details[open] > summary::after {
@@ -92,75 +109,85 @@
     }
 
     .year-summary {
-      background: #fcfbfe;
+      background: linear-gradient(180deg, #f8fcff 0%, #f0f8fd 100%);
       font-size: 1.12rem;
     }
 
     .month-summary {
       padding: 13px 20px 13px 28px;
-      color: var(--accent);
+      color: var(--accent-deep);
       font-size: 1rem;
       background: #fff;
     }
 
+    details[open] > .month-summary {
+      background: var(--accent-softer);
+    }
+
     .count {
       margin-left: auto;
-      padding: 2px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-deep);
       font-size: .76rem;
-      font-weight: 600;
+      font-weight: 650;
       white-space: nowrap;
+      letter-spacing: .02em;
     }
 
     .links {
       margin: 0;
-      padding: 2px 20px 14px 28px;
+      padding: 4px 16px 16px 24px;
       list-style: none;
     }
 
-    .links li + li { margin-top: 7px; }
+    .links li + li { margin-top: 6px; }
 
     .links a {
       display: flex;
       align-items: center;
       gap: 13px;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
       color: var(--ink);
       text-decoration: none;
-      transition: background .15s ease, color .15s ease;
+      transition: background .15s ease, color .15s ease, transform .12s ease;
     }
 
     .links a:hover, .links a:focus-visible {
       background: var(--accent-soft);
-      color: #5e438b;
+      color: var(--accent-deep);
       outline: none;
+      transform: translateX(2px);
     }
 
     .date {
-      flex: 0 0 43px;
+      flex: 0 0 44px;
       color: var(--muted);
       font-size: .83rem;
       font-variant-numeric: tabular-nums;
+      font-weight: 500;
     }
 
-    .venue { font-size: .94rem; }
+    .venue {
+      font-size: .94rem;
+    }
 
     footer {
-      margin-top: 18px;
+      margin-top: 20px;
       color: var(--muted);
       text-align: center;
       font-size: .78rem;
+      letter-spacing: .02em;
     }
 
     @media (max-width: 480px) {
       body { padding: 30px 12px; }
       summary { padding-right: 16px; padding-left: 16px; }
       .month-summary { padding-left: 22px; }
-      .links { padding-right: 12px; padding-left: 18px; }
-      .links a { gap: 10px; padding: 9px 8px; }
+      .links { padding-right: 12px; padding-left: 16px; }
+      .links a { gap: 10px; padding: 10px 10px; }
     }
   </style>
 </head>
@@ -175,7 +202,7 @@
       <details open>
         <summary class="year-summary">
           <span>2026年</span>
-          <span class="count">15件</span>
+          <span class="count">85件</span>
         </summary>
 
         <details open>
@@ -203,11 +230,126 @@
         <details>
           <summary class="month-summary">
             <span>7月</span>
-            <span class="count">2件</span>
+            <span class="count">14件</span>
           </summary>
           <ul class="links">
             <li><a href="https://adobe.ly/49OAtTY" target="_blank" rel="noopener noreferrer"><span class="date">05日</span><span class="venue">新宿DHNoA</span></a></li>
             <li><a href="https://adobe.ly/4h1wCql" target="_blank" rel="noopener noreferrer"><span class="date">10日</span><span class="venue">新宿DHNoA</span></a></li>
+            <li><a href="https://adobe.ly/4mgV8qT" target="_blank" rel="noopener noreferrer"><span class="date">11日</span><span class="venue">SHIBUYA FOWS</span></a></li>
+            <li><a href="https://adobe.ly/3WeVWly" target="_blank" rel="noopener noreferrer"><span class="date">12日</span><span class="venue">渋谷スターラウンジ</span></a></li>
+            <li><a href="https://adobe.ly/3WeVXWE" target="_blank" rel="noopener noreferrer"><span class="date">12日</span><span class="venue">渋谷音楽堂</span></a></li>
+            <li><a href="https://adobe.ly/4C3xUcB" target="_blank" rel="noopener noreferrer"><span class="date">14日</span><span class="venue">秋葉原TwinBoxGARAGE</span></a></li>
+            <li><a href="https://adobe.ly/4C3ca0u" target="_blank" rel="noopener noreferrer"><span class="date">18日</span><span class="venue">大塚FUTURE:</span></a></li>
+            <li><a href="https://adobe.ly/3X3cM7r" target="_blank" rel="noopener noreferrer"><span class="date">19日</span><span class="venue">SHIBUYA RING</span></a></li>
+            <li><a href="https://adobe.ly/3WTAUcE" target="_blank" rel="noopener noreferrer"><span class="date">19日</span><span class="venue">日暮里ネコシアター</span></a></li>
+            <li><a href="https://adobe.ly/4lzBqqf" target="_blank" rel="noopener noreferrer"><span class="date">20日</span><span class="venue">BUZZ LIVE 渋谷</span></a></li>
+            <li><a href="https://adobe.ly/4BdcUQt" target="_blank" rel="noopener noreferrer"><span class="date">26日</span><span class="venue">harevutai</span></a></li>
+            <li><a href="https://adobe.ly/4kgbUDU" target="_blank" rel="noopener noreferrer"><span class="date">28日</span><span class="venue">GOTANDA G4</span></a></li>
+            <li><a href="https://adobe.ly/49LgxkT" target="_blank" rel="noopener noreferrer"><span class="date">30日</span><span class="venue">大塚FUTURE:</span></a></li>
+            <li><a href="https://adobe.ly/3YYy8TZ" target="_blank" rel="noopener noreferrer"><span class="date">31日</span><span class="venue">渋谷チェルシーホテル</span></a></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary class="month-summary">
+            <span>8月</span>
+            <span class="count">16件</span>
+          </summary>
+          <ul class="links">
+            <li><a href="https://adobe.ly/3YXBbvD" target="_blank" rel="noopener noreferrer"><span class="date">01日</span><span class="venue">渋谷チェルシーホテル</span></a></li>
+            <li><a href="https://adobe.ly/4AYlBNZ" target="_blank" rel="noopener noreferrer"><span class="date">02日</span><span class="venue">品川インターシティホール</span></a></li>
+            <li><a href="https://adobe.ly/4g6f4cp" target="_blank" rel="noopener noreferrer"><span class="date">03日</span><span class="venue">渋谷 STUDIO FREEDOM</span></a></li>
+            <li><a href="https://adobe.ly/4DvFy0Y" target="_blank" rel="noopener noreferrer"><span class="date">06日</span><span class="venue">渋谷VIDENT</span></a></li>
+            <li><a href="https://adobe.ly/4avxHTC" target="_blank" rel="noopener noreferrer"><span class="date">14日</span><span class="venue">新宿DHNoA</span></a></li>
+            <li><a href="https://adobe.ly/4BikJ7M" target="_blank" rel="noopener noreferrer"><span class="date">15日</span><span class="venue">POPGALAXY-HADO</span></a></li>
+            <li><a href="https://adobe.ly/4kEnyKl" target="_blank" rel="noopener noreferrer"><span class="date">16日</span><span class="venue">POPGALAXY-HADO</span></a></li>
+            <li><a href="https://adobe.ly/4x49C03" target="_blank" rel="noopener noreferrer"><span class="date">16日</span><span class="venue">POPGALAXY-MOON</span></a></li>
+            <li><a href="https://adobe.ly/4BjFzDG" target="_blank" rel="noopener noreferrer"><span class="date">16日</span><span class="venue">SHIDAXカルチャーホール</span></a></li>
+            <li><a href="https://adobe.ly/4DvmDTZ" target="_blank" rel="noopener noreferrer"><span class="date">18日</span><span class="venue">GOTANDA G4</span></a></li>
+            <li><a href="https://adobe.ly/4unOBNc" target="_blank" rel="noopener noreferrer"><span class="date">22日</span><span class="venue">新宿ZIRCO</span></a></li>
+            <li><a href="https://adobe.ly/4meVtKL" target="_blank" rel="noopener noreferrer"><span class="date">23日</span><span class="venue">新宿DHNoA</span></a></li>
+            <li><a href="https://adobe.ly/4C6cgog" target="_blank" rel="noopener noreferrer"><span class="date">26日</span><span class="venue">渋谷 STUDIO FREEDOM</span></a></li>
+            <li><a href="https://adobe.ly/4k849RQ" target="_blank" rel="noopener noreferrer"><span class="date">28日</span><span class="venue">新宿DHNoA</span></a></li>
+            <li><a href="https://adobe.ly/4ustLwr" target="_blank" rel="noopener noreferrer"><span class="date">29日</span><span class="venue">渋谷VIDENT</span></a></li>
+            <li><a href="https://adobe.ly/4g3FziA" target="_blank" rel="noopener noreferrer"><span class="date">31日</span><span class="venue">新宿MARZ</span></a></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary class="month-summary">
+            <span>9月</span>
+            <span class="count">13件</span>
+          </summary>
+          <ul class="links">
+            <li><a href="https://adobe.ly/4mmTpjQ" target="_blank" rel="noopener noreferrer"><span class="date">01日</span><span class="venue">BUZZ music LABO Shinjuku</span></a></li>
+            <li><a href="https://adobe.ly/3Y8Zx5t" target="_blank" rel="noopener noreferrer"><span class="date">04日</span><span class="venue">GOTANDA G3</span></a></li>
+            <li><a href="https://adobe.ly/4DotcHP" target="_blank" rel="noopener noreferrer"><span class="date">05日</span><span class="venue">新宿ZIRCO</span></a></li>
+            <li><a href="https://adobe.ly/4kg7fCe" target="_blank" rel="noopener noreferrer"><span class="date">06日</span><span class="venue">Viblue EBISU</span></a></li>
+            <li><a href="https://adobe.ly/3YaKkkj" target="_blank" rel="noopener noreferrer"><span class="date">07日</span><span class="venue">新宿DHNoA</span></a></li>
+            <li><a href="https://adobe.ly/4Bg9UmE" target="_blank" rel="noopener noreferrer"><span class="date">07日</span><span class="venue">新宿DHNoA-君だけライブ</span></a></li>
+            <li><a href="https://adobe.ly/4kj7DzQ" target="_blank" rel="noopener noreferrer"><span class="date">11日</span><span class="venue">新宿DHNoA</span></a></li>
+            <li><a href="https://adobe.ly/4keoZ0G" target="_blank" rel="noopener noreferrer"><span class="date">12日</span><span class="venue">東京サマーランド</span></a></li>
+            <li><a href="https://adobe.ly/3XRrvCJ" target="_blank" rel="noopener noreferrer"><span class="date">13日</span><span class="venue">ステラボール</span></a></li>
+            <li><a href="https://adobe.ly/4mi3Chz" target="_blank" rel="noopener noreferrer"><span class="date">13日</span><span class="venue">新宿DHNoA</span></a></li>
+            <li><a href="https://adobe.ly/3XRrxdP" target="_blank" rel="noopener noreferrer"><span class="date">18日</span><span class="venue">日暮里ネコシアター</span></a></li>
+            <li><a href="https://adobe.ly/4fWYY4S" target="_blank" rel="noopener noreferrer"><span class="date">21日</span><span class="venue">上野公園野外ステージ</span></a></li>
+            <li><a href="https://adobe.ly/46IKhgL" target="_blank" rel="noopener noreferrer"><span class="date">27日</span><span class="venue">ZEPP羽田</span></a></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary class="month-summary">
+            <span>10月</span>
+            <span class="count">14件</span>
+          </summary>
+          <ul class="links">
+            <li><a href="https://adobe.ly/47bp7Im" target="_blank" rel="noopener noreferrer"><span class="date">03日</span><span class="venue">クロフェス-エメラルド</span></a></li>
+            <li><a href="https://adobe.ly/4B01YWI" target="_blank" rel="noopener noreferrer"><span class="date">03日</span><span class="venue">クロフェス-オニキス</span></a></li>
+            <li><a href="https://adobe.ly/3VGlaZy" target="_blank" rel="noopener noreferrer"><span class="date">06日</span><span class="venue">GOTANDA G6</span></a></li>
+            <li><a href="https://adobe.ly/3Vz43Jf" target="_blank" rel="noopener noreferrer"><span class="date">10日</span><span class="venue">上野公園野外ステージ</span></a></li>
+            <li><a href="https://adobe.ly/4i7relx" target="_blank" rel="noopener noreferrer"><span class="date">17日</span><span class="venue">日暮里ネコシアター</span></a></li>
+            <li><a href="https://adobe.ly/4lEr3S7" target="_blank" rel="noopener noreferrer"><span class="date">22日</span><span class="venue">duo MUSIC EXCHANGE</span></a></li>
+            <li><a href="https://adobe.ly/4AQCn1m" target="_blank" rel="noopener noreferrer"><span class="date">23日</span><span class="venue">新宿DHNoA</span></a></li>
+            <li><a href="https://adobe.ly/4C4b9Fv" target="_blank" rel="noopener noreferrer"><span class="date">24日</span><span class="venue">SHIBUYA RING</span></a></li>
+            <li><a href="https://adobe.ly/4lzBHJN" target="_blank" rel="noopener noreferrer"><span class="date">25日</span><span class="venue">SHIBUYA VIDENT</span></a></li>
+            <li><a href="https://adobe.ly/4gZtJX2" target="_blank" rel="noopener noreferrer"><span class="date">27日</span><span class="venue">Appare! HALLOWEEN FES. 2026</span></a></li>
+            <li><a href="https://adobe.ly/3VSeFU8" target="_blank" rel="noopener noreferrer"><span class="date">27日</span><span class="venue">TwinBox GARAGE</span></a></li>
+            <li><a href="https://adobe.ly/4C87g2p" target="_blank" rel="noopener noreferrer"><span class="date">28日</span><span class="venue">SHIBUYA VIDENT</span></a></li>
+            <li><a href="https://adobe.ly/4metNFV" target="_blank" rel="noopener noreferrer"><span class="date">30日</span><span class="venue">渋谷 STUDIO FREEDOM</span></a></li>
+            <li><a href="https://adobe.ly/4BTeiaU" target="_blank" rel="noopener noreferrer"><span class="date">31日</span><span class="venue">ZIRCO TOKYO</span></a></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary class="month-summary">
+            <span>11月</span>
+            <span class="count">12件</span>
+          </summary>
+          <ul class="links">
+            <li><a href="https://adobe.ly/4kf3wEP" target="_blank" rel="noopener noreferrer"><span class="date">01日</span><span class="venue">IDOL HALLOWEEN JAPAN</span></a></li>
+            <li><a href="https://adobe.ly/3WnBSxC" target="_blank" rel="noopener noreferrer"><span class="date">02日</span><span class="venue">ZIRCO TOKYO</span></a></li>
+            <li><a href="https://adobe.ly/3XRrJtz" target="_blank" rel="noopener noreferrer"><span class="date">07日</span><span class="venue">SHIBUYA VIDENT</span></a></li>
+            <li><a href="https://adobe.ly/4Bga39G" target="_blank" rel="noopener noreferrer"><span class="date">08日</span><span class="venue">SHIBUYA RING</span></a></li>
+            <li><a href="https://adobe.ly/4fXCGzW" target="_blank" rel="noopener noreferrer"><span class="date">09日</span><span class="venue">日暮里ネコシアター</span></a></li>
+            <li><a href="https://adobe.ly/4g56OcJ" target="_blank" rel="noopener noreferrer"><span class="date">10日</span><span class="venue">aube shibuya</span></a></li>
+            <li><a href="https://adobe.ly/4C5VZQb" target="_blank" rel="noopener noreferrer"><span class="date">12日</span><span class="venue">SHIBUYA VIDENT</span></a></li>
+            <li><a href="https://adobe.ly/4kIL492" target="_blank" rel="noopener noreferrer"><span class="date">13日</span><span class="venue">新宿DHNoA</span></a></li>
+            <li><a href="https://adobe.ly/4g7q7SG" target="_blank" rel="noopener noreferrer"><span class="date">15日</span><span class="venue">ZIRCO TOKYO</span></a></li>
+            <li><a href="https://adobe.ly/49JBLQ5" target="_blank" rel="noopener noreferrer"><span class="date">26日</span><span class="venue">日暮里ネコシアター</span></a></li>
+            <li><a href="https://adobe.ly/4tpS4KB" target="_blank" rel="noopener noreferrer"><span class="date">28日</span><span class="venue">お台場撮影会</span></a></li>
+            <li><a href="https://adobe.ly/3VUGJWI" target="_blank" rel="noopener noreferrer"><span class="date">28日</span><span class="venue">豊洲PIT</span></a></li>
+          </ul>
+        </details>
+
+        <details open>
+          <summary class="month-summary">
+            <span>12月</span>
+            <span class="count">3件</span>
+          </summary>
+          <ul class="links">
+            <li><a href="https://adobe.ly/4BcxCzT" target="_blank" rel="noopener noreferrer"><span class="date">01日</span><span class="venue">デート個撮</span></a></li>
+            <li><a href="https://adobe.ly/4g6EFSk" target="_blank" rel="noopener noreferrer"><span class="date">16日</span><span class="venue">SHIBUYA RING</span></a></li>
+            <li><a href="https://adobe.ly/4AXF2He" target="_blank" rel="noopener noreferrer"><span class="date">20日</span><span class="venue">横浜撮影会</span></a></li>
           </ul>
         </details>
 
